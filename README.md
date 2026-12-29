@@ -108,3 +108,7 @@ Amounts are stored as integers in cents. SQL parameters are bound rather than in
 ## Scope and limitations
 
 This is a single-user local demonstration, built with AI assistance to demonstrate UI, API and data-model design. It is not client work, does not use real customer data, and is not a production-ready multi-tenant service. Before internet-facing deployment, add authentication, authorization, auditing, backups, production rate limiting, and appropriate operational controls. The technician list is intentionally fixed for the demo; completed order value is not proof of cash received.
+
+## Live Netlify demo
+
+Netlify serves the Vite build and the Node.js API through a function at `/api/*`. It uses an isolated, randomly identified browser workspace and conditional Netlify Blobs writes to persist a SQLite database snapshot across functions and deployments. Refreshes preserve changes in the same browser; clearing browser storage or using another browser starts a fresh workspace. The standard self-hosted Express and SQLite commands remain unchanged. No actual customer data should be entered; this deliberately limited fictional portfolio demo is not an authenticated production service. Follow Netlify's published usage limits. No paid database or external credentials are required for the demo configuration.

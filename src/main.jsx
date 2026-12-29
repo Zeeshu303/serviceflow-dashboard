@@ -14,8 +14,18 @@ const initials = s => (s||'').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUp
 const statusKey = s => s.toLowerCase().replaceAll(' ','-');
 const navItems = [{key:'overview',label:'Overview',icon:LayoutDashboard},{key:'orders',label:'Work orders',icon:ClipboardList},{key:'clients',label:'Clients',icon:Users}];
 const accentColors=['#3b82f6','#8b5cf6','#0d9488','#d97706','#d946ef','#2563eb','#64748b'];
+const demoSession = (() => {
+  const key = 'serviceflow-demo-session-v1';
+  try {
+    const stored = localStorage.getItem(key);
+    if (stored && /^[0-9a-f-]{36}$/i.test(stored)) return stored;
+    const token = crypto.randomUUID();
+    localStorage.setItem(key,token);
+    return token;
+  } catch { return crypto.randomUUID(); }
+})();
 const jsonRequest = async(path,opts={})=>{
-  const res=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json',...opts.headers}});
+  const res=await fetch('/api'+path,{...opts,headers:{'Content-Type':'application/json','X-ServiceFlow-Session':demoSession,...opts.headers}});
   if(!res.ok) { let message='Something went wrong. Try again.';try{message=(await res.json()).message||message;}catch{}throw new Error(message); }
   return res.status===204?null:res.json();
 };
@@ -29,7 +39,7 @@ function Sidebar({tab,onNav,open,onClose}) {
       <div className="workspace"><div className="workspace-logo">N</div><div><strong>Northline Services</strong><small>Demo workspace</small></div><ChevronsUpDown size={16}/></div>
       <div className="nav-heading">WORKSPACE</div>
       <nav aria-label="Main navigation">{navItems.map(({key,label,icon:Icon})=><button key={key} onClick={()=>{onNav(key);onClose();}} className={'nav-item '+(tab===key?'active':'')} aria-current={tab===key?'page':undefined}><Icon size={19}/>{label}{tab===key&&<span className="nav-indicator"/>}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="demo-note"><span className="demo-dot"/> <span>Portfolio demo</span><p>All records are fictional.</p></div><div className="profile"><div className="avatar profile-avatar">ZA</div><div><strong>Demo operator</strong><small>Operations manager</small></div></div></div>
+      <div className="sidebar-bottom"><div className="demo-note"><span className="demo-dot"/> <span>Portfolio demo</span><p>Use fictional data only.</p></div><div className="profile"><div className="avatar profile-avatar">ZA</div><div><strong>Demo operator</strong><small>Operations manager</small></div></div></div>
     </aside></>;
 }
 function Metric({icon:Icon,label,value,foot,color}) {return <section className="metric"><div className={'metric-icon '+color}><Icon size={20} strokeWidth={2}/></div><div className="metric-label">{label}</div><strong className="metric-number">{value}</strong><div className="metric-foot">{foot}</div></section>;}

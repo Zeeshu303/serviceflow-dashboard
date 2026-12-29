@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "A full-stack operations dashboard for service teams. Fictional portfolio demo.",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "server": "node server/index.js",
@@ -15,10 +17,12 @@
     "check": "npm test && npm run build"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
     "express": "^5.1.0",
+    "lucide-react": "^0.468.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "lucide-react": "^0.468.0"
+    "serverless-http": "^4.0.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",
